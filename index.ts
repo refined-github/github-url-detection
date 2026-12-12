@@ -788,7 +788,11 @@ export const isRepoForksList = (url: URL | HTMLAnchorElement | Location = locati
  */
 export const isRepoNetworkGraph = (url: URL | HTMLAnchorElement | Location = location): boolean => getRepo(url)?.path === 'network';
 
-export const isForkedRepo = (): boolean => exists('meta[name="octolytics-dimension-repository_is_fork"][content="true"]');
+export const isForkedRepo = (): boolean => exists([
+	'header[aria-label="Global navigation menu"] .octicon-repo-forked',
+	// TODO: Drop in May 2027
+	'meta[name="octolytics-dimension-repository_is_fork"][content="true"]',
+].join(','));
 
 /**
  * @example https://github.com/refined-github/refined-github/fork
