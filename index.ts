@@ -770,7 +770,7 @@ export const isForkedRepo = (): boolean => exists([
 	'header[aria-label="Global navigation menu"] .octicon-repo-forked',
 	// TODO: Drop in May 2027
 	'meta[name="octolytics-dimension-repository_is_fork"][content="true"]',
-);
+].join(','));
 
 export const isForkingRepo = (url: URL | HTMLAnchorElement | Location = location): boolean => getRepo(url)?.path === 'fork';
 TEST: addTests('isForkingRepo', [
